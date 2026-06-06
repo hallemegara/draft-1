@@ -1,76 +1,36 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ClipboardCheck, MessageSquare, Calendar, Newspaper, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { navLinks } from '@/data/navigation'
 
-const actions = [
-  {
-    to: '/check-in',
-    icon: ClipboardCheck,
-    label: 'Daily Check-In',
-    desc: 'Track your mood & energy',
-    color: 'bg-emerald-50 text-brand',
-  },
-  {
-    to: '/community',
-    icon: MessageSquare,
-    label: 'Community Forum',
-    desc: 'Connect & share stories',
-    color: 'bg-blue-50 text-blue-700',
-  },
-  {
-    to: '/events',
-    icon: Calendar,
-    label: 'Events',
-    desc: 'Expert talks & workshops',
-    color: 'bg-violet-50 text-violet-700',
-  },
-  {
-    to: '/news',
-    icon: Newspaper,
-    label: 'News & Blogs',
-    desc: 'Platform spotlights',
-    color: 'bg-amber-50 text-amber-700',
-  },
-]
+const quickLinks = navLinks.filter((l) => l.to !== '/')
 
 export function QuickActions() {
   return (
-    <section className="px-6 py-16">
+    <section className="px-6 py-10">
       <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-8 text-center"
-        >
-          <h2 className="text-2xl font-bold text-text-primary">Start your wellness journey</h2>
-          <p className="mt-2 text-sm text-text-secondary">Everything you need, one tap away</p>
-        </motion.div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {actions.map((action, i) => (
-            <motion.div
-              key={action.to}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-            >
-              <Link
-                to={action.to}
-                className="group flex items-center gap-4 rounded-2xl bg-white p-5 card-shadow transition-all hover:-translate-y-1 hover:card-shadow"
+        <div className="flex flex-wrap justify-center gap-3">
+          {quickLinks.map((link, i) => {
+            const Icon = link.icon
+            return (
+              <motion.div
+                key={link.to}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
               >
-                <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${action.color}`}>
-                  <action.icon className="h-5 w-5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-text-primary">{action.label}</p>
-                  <p className="text-xs text-text-muted">{action.desc}</p>
-                </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
-              </Link>
-            </motion.div>
-          ))}
+                <Link
+                  to={link.to}
+                  className="group inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-text-primary shadow-sm transition-all hover:border-brand hover:bg-brand-light hover:text-brand"
+                >
+                  <Icon className="h-4 w-4" />
+                  {link.label}
+                  <ArrowRight className="h-3.5 w-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </Link>
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>

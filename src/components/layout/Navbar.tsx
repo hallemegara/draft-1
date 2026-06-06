@@ -1,20 +1,9 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import {
-  Menu, X, Heart, Home, MessageSquare, Calendar,
-  ClipboardCheck, Bot, LogIn, Newspaper,
-} from 'lucide-react'
+import { Menu, X, Heart, LogIn } from 'lucide-react'
+import { navLinks, isNavActive } from '@/data/navigation'
 import { cn } from '@/lib/utils'
-
-const navLinks = [
-  { to: '/', label: 'Home', icon: Home },
-  { to: '/community', label: 'Forum', icon: MessageSquare },
-  { to: '/news', label: 'News', icon: Newspaper },
-  { to: '/events', label: 'Events', icon: Calendar },
-  { to: '/check-in', label: 'Check-In', icon: ClipboardCheck },
-  { to: '/ai-assistant', label: 'AI Assistant', icon: Bot },
-]
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -23,7 +12,6 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-black/[0.04] bg-cream/90 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand">
             <Heart className="h-4 w-4 fill-white text-white" />
@@ -31,12 +19,9 @@ export function Navbar() {
           <span className="text-lg font-semibold text-text-primary">Abay Wellness</span>
         </Link>
 
-        {/* Desktop Nav */}
         <div className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            const isActive = link.to === '/news'
-              ? location.pathname.startsWith('/news')
-              : location.pathname === link.to
+            const active = isNavActive(location.pathname, link.to)
             const Icon = link.icon
             return (
               <Link
@@ -44,12 +29,10 @@ export function Navbar() {
                 to={link.to}
                 className={cn(
                   'relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                  isActive
-                    ? 'text-brand'
-                    : 'text-text-secondary hover:text-text-primary'
+                  active ? 'text-brand' : 'text-text-secondary hover:text-text-primary'
                 )}
               >
-                {isActive && (
+                {active && (
                   <motion.div
                     layoutId="nav-pill"
                     className="absolute inset-0 rounded-full bg-brand-light"
@@ -63,7 +46,6 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Join Button */}
         <div className="flex items-center gap-3">
           <Link
             to="/check-in"
@@ -84,7 +66,6 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -96,6 +77,7 @@ export function Navbar() {
             <div className="space-y-1 px-4 py-3">
               {navLinks.map((link) => {
                 const Icon = link.icon
+                const active = isNavActive(location.pathname, link.to)
                 return (
                   <Link
                     key={link.to}
@@ -103,9 +85,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       'flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium',
-                      (link.to === '/news' ? location.pathname.startsWith('/news') : location.pathname === link.to)
-                        ? 'bg-brand-light text-brand'
-                        : 'text-text-secondary'
+                      active ? 'bg-brand-light text-brand' : 'text-text-secondary'
                     )}
                   >
                     <Icon className="h-4 w-4" />

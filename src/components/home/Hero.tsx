@@ -39,19 +39,25 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-4"
+          className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
           <Link
             to="/community"
-            className="rounded-full bg-brand px-7 py-3 text-sm font-medium text-white transition-all hover:bg-brand-dark"
+            className="rounded-full bg-brand px-6 py-3 text-sm font-medium text-white transition-all hover:bg-brand-dark"
           >
             Explore the Forum
           </Link>
           <Link
-            to="/ai-assistant"
-            className="rounded-full border border-gray-200 bg-white px-7 py-3 text-sm font-medium text-text-primary transition-all hover:border-gray-300 hover:bg-gray-50"
+            to="/check-in"
+            className="rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-medium text-text-primary transition-all hover:border-brand hover:bg-brand-light"
           >
-            Talk to AI Assistant
+            Daily Check-In
+          </Link>
+          <Link
+            to="/ai-assistant"
+            className="rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-medium text-text-primary transition-all hover:border-gray-300 hover:bg-gray-50"
+          >
+            AI Assistant
           </Link>
         </motion.div>
 

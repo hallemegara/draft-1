@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Send, Bot } from 'lucide-react'
 
-const initialMessages = [
+type Message = { role: 'ai' | 'user'; text: string }
+
+const initialMessages: Message[] = [
   {
-    role: 'ai' as const,
+    role: 'ai',
     text: "Hello! I'm your Abay Wellness AI assistant. How are you feeling today? I'm here to support your mental wellness, nutrition, and healthy lifestyle journey.",
   },
 ]
